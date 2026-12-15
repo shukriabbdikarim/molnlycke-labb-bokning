@@ -156,3 +156,9 @@ Inloggning → Administration
 - [Kundfrågor](../02-kundfragor.md)
 - [Use cases](../03-use-cases.md)
 - [User stories](../04-user-stories.md)
+## 8. Kompletterande handritade skisser
+
+Skisserna visar systemets övergripande layout
+för forskare, labbchef och administratör.
+
+![Handritade skisser](skisser.png)
