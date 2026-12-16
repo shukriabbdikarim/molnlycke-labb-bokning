@@ -43,3 +43,13 @@ Jag arbetar vidare med att ändra prioriteringar, bokningsbehörigheter och tekn
 AI har hjälpt mig att strukturera arbetet och förstå olika tekniska delar. Jag ansvarar för innehållet i min inlämning och för att kunna förklara de funktioner och tekniska beslut som projektet innehåller.
 
 AI-användningen under Del B kommer att dokumenteras löpande.
+
+## Justeringar efter lärarens återkoppling – 16 december 2026
+
+Jag har arbetat vidare med dokumentationen och prototypen utifrån lärarens återkoppling.
+
+ChatGPT användes som stöd vid uppdatering av kundfrågor, prioriteringar och teknisk planering.
+
+Figma AI användes för att uppdatera bokningskalendern, bokningsbehörigheterna och statistikvyn. ChatGPT användes även för att korrigera texten i den ursprungliga handritade skissen genom bildredigering.
+
+Jag har kontrollerat de uppdaterade vyerna i Figma, tagit nya skärmdumpar och uppdaterat dokumentationen, ärendena och prioriteringarna i GitHub.
