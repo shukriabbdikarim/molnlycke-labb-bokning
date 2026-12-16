@@ -69,6 +69,8 @@ Som forskare vill jag kunna boka ett ledigt instrument som jag har utbildning f�
 - [ ] Givet att tiden överlappar en annan aktiv bokning, när forskaren försöker boka, så nekas bokningen.
 - [ ] Givet att forskaren saknar giltig utbildning, när en bokning försöker skapas, så nekas bokningen.
 - [ ] Givet att instrumentet kräver godkännande, när en giltig bokning skapas, så får den status "Inväntar godkännande".
+- [ ] Givet att användaren har rollen labbchef eller administratör, när användaren försöker skapa en instrumentbokning, så nekas åtgärden med HTTP 403.
+
 
 ### US-1.4 – Visa och avboka egna bokningar
 
@@ -209,7 +211,7 @@ Som labbchef vill jag kunna se instrumentens nyttjandegrad så att jag kan följ
 ### US-3.1 – Hantera laboratorier
 
 **Roll:** Administratör  
-**Priority:** Must  
+**Priority:** Should  
 **Size:** S  
 **Use case:** UC-04  
 **Vy:** Administration
@@ -225,7 +227,7 @@ Som administratör vill jag kunna hantera laboratorier så att systemet innehål
 ### US-3.2 – Hantera instrument
 
 **Roll:** Administratör  
-**Priority:** Must  
+**Priority:** Should  
 **Size:** M  
 **Use case:** UC-04  
 **Vy:** Administration
@@ -242,7 +244,7 @@ Som administratör vill jag kunna registrera, uppdatera och ta instrument ur bru
 ### US-3.3 – Hantera användare
 
 **Roll:** Administratör  
-**Priority:** Must  
+**Priority:** Should  
 **Size:** M  
 **Use case:** UC-04  
 **Vy:** Administration
@@ -255,12 +257,19 @@ Som administratör vill jag kunna hantera användarkonton och roller så att anv
 - [ ] Givet att administratören tilldelar en giltig användarroll, när ändringen sparas, så får användaren den valda rollen.
 - [ ] Givet att en användare är labbchef, när ansvariga laboratorier tilldelas, så begränsas labbchefens åtkomst till dessa laboratorier.
 
+Användarkonton, roller och kopplingar till laboratorier kan tillhandahållas genom seed-data i första versionen. Administration av användarkonton via gränssnittet prioriteras som Should. Rollbaserad behörighetskontroll och begränsning av åtkomst är fortfarande obligatoriska krav (Must).
+
+
 ## 4. Övrig prioritering enligt MoSCoW
 
 ### Should
 
+- US-3.1: Hantera laboratorier via administrationsgränssnittet.
+- US-3.2: Hantera instrument via administrationsgränssnittet.
+- US-3.3: Hantera användarkonton, roller och laboratorietilldelningar via administrationsgränssnittet.
 - US-1.2: Möjlighet att även filtrera instrument efter driftstatus.
 
+Laboratorier, instrument, användarkonton, roller och laboratorietilldelningar kan tillhandahållas genom seed-data i första versionen.
 ### Could
 
 - US-2.6: Kompletterande grafisk presentation av nyttjandegraden.
@@ -275,7 +284,11 @@ Som administratör vill jag kunna hantera användarkonton och roller så att anv
 - Mätning av faktisk användning.
 - Hantering av patienter och hälsodata.
 
-Should och Could avser kompletteringar till befintliga funktioner. Samtliga grundläggande kundkrav prioriteras som Must.
+Prioriteringen utgår från kundens viktigaste behov: instrumentbokning med utbildningskrav, felanmälan som stoppar bokningar och labbchefens översikt.
+
+Administrativa funktioner prioriteras som Should eftersom grundläggande information kan tillhandahållas genom seed-data.
+
+Totalt prioriteras 11 user stories som Must och 3 som Should. Samtliga fyra missbruksberättelser prioriteras som Must.
 
 ## 5. Missbruksberättelser
 
