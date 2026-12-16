@@ -1,10 +1,45 @@
-## Så använde jag AI som stöd
+# AI-logg – Mölnlycke Health Care
 
-Jag använde ChatGPT som hjälpmedel när jag behövde
-vägledning, förtydliganden, textförslag och hjälp
-med tekniska frågor under arbetets gång.
+## Användning av AI
 
-Jag använde även Figma AI som stöd vid framtagningen
-av prototypen. Jag utgick från kundens krav och
-kontrollerade själv resultatet genom att testa
-användarflödena.
+Under arbetet med Del A har jag använt ChatGPT och Figma AI som hjälpmedel vid planering, dokumentation och tekniska frågor.
+
+## Kundfrågor
+
+Jag tog fram mina tio kundfrågor med stöd av ChatGPT för formulering och struktur. Jag skickade frågorna till kunden och använde sedan kundens svar som grund för planeringen av systemet.
+
+## Dokumentation
+
+- **01 – Företaget:** ChatGPT gav textförslag till företagsbeskrivningen, personas och problemformuleringen.
+- **02 – Kundfrågor:** Jag fick hjälp med att strukturera frågorna och formulera hur kundens svar påverkar systemet.
+- **03 – Use cases:** Jag fick hjälp med textutkast, användarflöden och diagrammets struktur.
+- **04 – User stories:** ChatGPT gav förslag på formuleringar, acceptanskriterier och missbruksberättelser utifrån kundens krav.
+- **05 – Design:** Jag fick stöd med planeringen av vilka vyer och funktioner prototypen behövde innehålla.
+- **06 – Teknisk plan:** Jag fick textförslag och vägledning kring databasmodell, arkitektur, API-endpoints och behörigheter.
+
+## Figma AI
+
+Jag använde Figma AI för att generera prototypens gränssnitt utifrån systemets krav och de tre användarrollerna. Jag testade därefter de klickbara användarflödena och tog skärmdumpar till dokumentationen.
+
+## Viktigaste promptarna
+
+Exempel på sammanfattade instruktioner som jag använde:
+
+- Hjälp mig att strukturera dokumentationen enligt uppgiftsbeskrivningen.
+- Hjälp mig formulera kundfrågor utifrån företagets behov.
+- Ge förslag på use cases och acceptanskriterier utifrån kundens svar.
+- Förklara hur databasmodellen och behörigheterna kan struktureras.
+- Skapa en klickbar prototyp för ett bokningssystem med tre olika användarroller.
+- Visa steg för steg hur jag arbetar med GitHub Project, issues och pull requests.
+
+## Mitt eget arbete
+
+Jag har själv arbetat praktiskt i GitHub med dokumentationen, issues, epics, branches, pull requests och projektvyer. Jag har även testat prototypen, kontrollerat bilder och länkar samt gått igenom kundens svar.
+
+Jag arbetar vidare med att ändra prioriteringar, bokningsbehörigheter och tekniska antaganden utifrån lärarens återkoppling.
+
+## Reflektion
+
+AI har hjälpt mig att strukturera arbetet och förstå olika tekniska delar. Jag ansvarar för innehållet i min inlämning och för att kunna förklara de funktioner och tekniska beslut som projektet innehåller.
+
+AI-användningen under Del B kommer att dokumenteras löpande.
