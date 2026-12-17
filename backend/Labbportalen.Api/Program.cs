@@ -37,6 +37,8 @@ builder.Services.AddScoped<IFaultStore, FaultStore>();
 builder.Services.AddScoped<FaultService>();
 builder.Services.AddScoped<INotificationStore, NotificationStore>();
 builder.Services.AddScoped<NotificationService>();
+builder.Services.AddScoped<IStatisticsStore, StatisticsStore>();
+builder.Services.AddScoped<StatisticsService>();
 builder.Services.AddScoped<JwtService>();
 
 builder.Services.AddSingleton<JwtSettings>(services =>
@@ -167,6 +169,7 @@ app.MapControllers();
 app.Run();
 
 public partial class Program { }
+
 
 
 

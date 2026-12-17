@@ -127,3 +127,11 @@ AI användes som stöd för kodförslag och testfall.
 Jag verifierade labbchefens felhantering och återställning av instrument i webbläsaren samt kontrollerade att forskaren återfick bokningsbehörighet. Automatiska tester verifierade driftstopp och laboratoriebehörigheter.
 
 Resultat: 69 godkända automatiska testfall och inga lintfel.
+
+## Del B – US-2.6 Statistik
+
+AI användes som stöd för kodförslag, beräkningar och testfall.
+
+Jag verifierade statistikvyn med sparade bokningar i den lokala testdatabasen och jämförde nyttjandegraden med manuella beräkningar.
+
+Resultat: 77 godkända automatiska testfall och inga lintfel.
