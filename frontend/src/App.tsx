@@ -1,4 +1,5 @@
-﻿import DriftManagement from "./DriftManagement";
+﻿import StatisticsPanel from "./StatisticsPanel";
+import DriftManagement from "./DriftManagement";
 import NotificationsPanel from "./NotificationsPanel";
 import TrainingPanel from "./TrainingPanel";
 import BookingApprovals from "./BookingApprovals";
@@ -73,7 +74,7 @@ function App() {
         }
     }
 
-    const [page, setPage] = useState<"catalog" | "bookings" | "approval" | "training" | "drift">("catalog");
+    const [page, setPage] = useState<"catalog" | "bookings" | "approval" | "training" | "drift" | "statistics">("catalog");
 
     if (session) {
         return (
@@ -143,6 +144,12 @@ function App() {
                                 Driftstatus och felanmälningar
                             </button>
                             <button
+                                aria-pressed={page === "statistics"}
+                                onClick={() => setPage("statistics")}
+                            >
+                                Statistik
+                            </button>
+                            <button
                                 aria-pressed={page === "training"}
                                 onClick={() => setPage("training")}
                             >
@@ -151,7 +158,9 @@ function App() {
                         </nav>
                     )}
 
-                    {page === "drift" && session.user.role === "LabManager"
+                    {page === "statistics" && session.user.role === "LabManager"
+                        ? <StatisticsPanel token={session.token} />
+                        : page === "drift" && session.user.role === "LabManager"
                         ? <DriftManagement token={session.token} />
                         : page === "training" && (session.user.role === "Researcher" || session.user.role === "LabManager")
                         ? <TrainingPanel token={session.token} role={session.user.role} />
@@ -208,6 +217,7 @@ function App() {
 }
 
 export default App;
+
 
 
 

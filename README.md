@@ -107,3 +107,28 @@ demonstration och länk till den driftsatta applikationen.
 Projektet är ett utbildningsprojekt baserat på ett
 fiktivt kundcase. Ingen verklig patientinformation,
 hälsodata eller annan känslig verksamhetsdata används.
+
+## Del B – Uppmätta verksamhetsmått
+
+Mätperiod: 14–20 december 2026.
+Laboratorium: Materiallabb.
+Datakälla: lokalt körd applikation med fiktiva testbokningar.
+
+### Mätvärde 1 – Bokningar som påverkas av driftstopp
+
+En framtida aktiv bokning av Mikroskop påverkades av den registrerade felanmälan. Bokningen markerades som berörd, en notis skapades och nya bokningar blockerades under driftstoppet.
+
+Uppmätt resultat: 1 unik berörd bokning under vald vecka.
+
+### Mätvärde 2 – Nyttjandegrad
+
+| Instrument | Bokade timmar | Schemalagda timmar | Nyttjandegrad |
+|---|---:|---:|---:|
+| Centrifug | 1 | 45 | 2,22 % |
+| Laboratorievåg | 0 | 45 | 0 % |
+| Mikroskop | 2 | 45 | 4,44 % |
+
+Manuell kontroll för Mikroskop: 2 / 45 x 100 = 4,44 %.
+Resultatet överensstämmer med statistikvyn.
+
+Mätningen avser fiktiv testdata och bekräftad bokad tid, inte faktisk användning. Resultaten visar systemets funktionalitet, inte en uppmätt förbättring av kundens verkliga verksamhet.
