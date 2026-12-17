@@ -1,4 +1,4 @@
-﻿using System.Threading.RateLimiting;
+using System.Threading.RateLimiting;
 using Labbportalen.Api;
 using Labbportalen.Application;
 using Labbportalen.Infrastructure;
@@ -160,6 +160,9 @@ using (var scope = app.Services.CreateScope())
     }
 }
 
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
 app.UseRouting();
 app.UseCors("Frontend");
 app.UseRateLimiter();
@@ -167,10 +170,12 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+app.MapGet("/health", () => Results.Ok(new { status = "healthy" })).AllowAnonymous();
 
 app.Run();
 
 public partial class Program { }
+
 
 
 
