@@ -1,4 +1,5 @@
-﻿import { useEffect, useState } from "react";
+﻿import FaultReportForm from "./FaultReportForm";
+import { useEffect, useState } from "react";
 import { api } from "./api";
 import BookingForm from "./BookingForm";
 
@@ -35,6 +36,8 @@ export default function InstrumentCatalog({
     const [instruments, setInstruments] = useState<Instrument[]>([]);
     const [labId, setLabId] = useState("");
     const [selected, setSelected] = useState<number | null>(null);
+    const [faultId, setFaultId] = useState<number | null>(null);
+    const [faultSuccess, setFaultSuccess] = useState("");
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
@@ -69,6 +72,7 @@ export default function InstrumentCatalog({
 
     return (
         <section>
+            {faultSuccess && <p role="status" className="training-good">{faultSuccess}</p>}
             <div className="filter-bar">
                 <label htmlFor="lab-filter">Laboratorium</label>
                 <select
@@ -156,6 +160,50 @@ export default function InstrumentCatalog({
                                     )}
                                 </>
                             )}
+                            {role === "Researcher" && item.status === "Active" && (
+                                <>
+                                    <button
+                                        type="button"
+                                        className="reject-button"
+                                        onClick={() => {
+                                            setSelected(null);
+                                            setFaultSuccess("");
+                                            setFaultId(
+                                                faultId === item.id ? null : item.id
+                                            );
+                                        }}
+                                    >
+                                        {faultId === item.id
+                                            ? "Stäng felanmälan"
+                                            : "Felanmäl instrument"}
+                                    </button>
+
+                                    {faultId === item.id && (
+                                        <FaultReportForm
+                                            token={token}
+                                            instrumentId={item.id}
+                                            onReported={() => {
+                                                setInstruments(current =>
+                                                    current.map(instrument =>
+                                                        instrument.id === item.id
+                                                            ? {
+                                                                ...instrument,
+                                                                status: "OutOfService",
+                                                                canBook: false
+                                                            }
+                                                            : instrument
+                                                    )
+                                                );
+                                                setFaultId(null);
+                                                setSelected(null);
+                                                setFaultSuccess(
+                                                    "Felanmälan har registrerats. Instrumentet är nu ur drift."
+                                                );
+                                            }}
+                                        />
+                                    )}
+                                </>
+                            )}
                         </article>
                     ))}
                 </div>
@@ -163,4 +211,5 @@ export default function InstrumentCatalog({
         </section>
     );
 }
+
 

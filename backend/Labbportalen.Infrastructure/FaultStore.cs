@@ -1,0 +1,109 @@
+﻿using System.Data;
+using Labbportalen.Application;
+using Labbportalen.Domain;
+using Microsoft.EntityFrameworkCore;
+
+namespace Labbportalen.Infrastructure;
+
+public class FaultStore : IFaultStore
+{
+    private readonly LabDbContext _db;
+
+    public FaultStore(LabDbContext db)
+    {
+        _db = db;
+    }
+
+    public Task<Instrument?> FindInstrumentAsync(int id)
+    {
+        return _db.Instruments.SingleOrDefaultAsync(
+            i => i.Id == id);
+    }
+
+    public async Task<int> ReportAsync(
+        FaultReport report, Instrument instrument)
+    {
+        instrument.Status = InstrumentStatus.OutOfService;
+
+        _db.FaultReports.Add(report);
+        await _db.SaveChangesAsync();
+
+        var bookings = await _db.Bookings.Where(b =>
+            b.InstrumentId == instrument.Id &&
+            b.StartUtc > report.ReportedAtUtc &&
+            (b.Status == BookingStatus.Confirmed ||
+             b.Status == BookingStatus.Pending))
+            .ToListAsync();
+
+        foreach (var booking in bookings)
+        {
+            booking.IsAffected = true;
+
+            _db.Notifications.Add(new Notification
+            {
+                UserId = booking.UserId,
+                BookingId = booking.Id,
+                FaultReportId = report.Id,
+                Message = $"{instrument.Name} är ur drift. " +
+                    "Din bokning är berörd. Du kan avboka " +
+                    "eller välja ett annat instrument.",
+                CreatedAtUtc = report.ReportedAtUtc
+            });
+        }
+
+        await _db.SaveChangesAsync();
+
+        return report.Id;
+    }
+
+    public async Task<List<FaultReportDto>> ListAsync(
+        int managerId)
+    {
+        var rows = await (
+            from report in _db.FaultReports.AsNoTracking()
+            join instrument in _db.Instruments
+                on report.InstrumentId equals instrument.Id
+            join user in _db.Users
+                on report.ReportedByUserId equals user.Id
+            where _db.LabAssignments.Any(a =>
+                a.UserId == managerId &&
+                a.LaboratoryId == instrument.LaboratoryId)
+            orderby report.ReportedAtUtc descending
+            select new
+            {
+                Report = report,
+                InstrumentName = instrument.Name,
+                ResearcherName = user.Name
+            }
+        ).ToListAsync();
+
+        return rows.Select(row => new FaultReportDto(
+            row.Report.Id,
+            row.Report.InstrumentId,
+            row.InstrumentName,
+            row.ResearcherName,
+            row.Report.Description,
+            DateTime.SpecifyKind(
+                row.Report.ReportedAtUtc, DateTimeKind.Utc),
+            row.Report.ResolvedAtUtc.HasValue
+                ? DateTime.SpecifyKind(
+                    row.Report.ResolvedAtUtc.Value,
+                    DateTimeKind.Utc)
+                : null,
+            row.Report.ResolvedByUserId
+        )).ToList();
+    }
+
+    public async Task<FaultResult> InTransactionAsync(
+        Func<Task<FaultResult>> action)
+    {
+        await using var transaction =
+            await _db.Database.BeginTransactionAsync(
+                IsolationLevel.Serializable);
+
+        var result = await action();
+        await transaction.CommitAsync();
+
+        return result;
+    }
+}
