@@ -63,3 +63,11 @@ Min utgångspunkt var att följa kundkraven och den tekniska planen från Del A.
 Jag körde kommandona lokalt, kontrollerade byggresultaten och testade inloggningen för de tre rollerna i både API:et och webbläsaren. Jag kontrollerade också att obehöriga anrop och upprepade inloggningsförsök nekades.
 
 Resultat: 7 godkända enhetstestfall, 7 godkända integrationstestfall och inga lintfel.
+
+## Del B – US-1.3 Boka instrument
+
+Under arbetet med instrumentbokningen använde jag AI som stöd för kodförslag, stegvis vägledning och testfall.
+
+Jag körde och verifierade koden lokalt samt kontrollerade funktionaliteten mot acceptanskriterierna.
+
+Resultat: 16 godkända enhetstestfall, 20 godkända integrationstestfall och inga lintfel.

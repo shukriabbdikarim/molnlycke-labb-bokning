@@ -25,6 +25,8 @@ builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IPasswordVerifier, PasswordService>();
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<ICatalogRepository, CatalogRepository>();
+builder.Services.AddScoped<IBookingStore, BookingStore>();
+builder.Services.AddScoped<BookingService>();
 builder.Services.AddScoped<JwtService>();
 
 builder.Services.AddSingleton<JwtSettings>(services =>
@@ -140,6 +142,7 @@ using (var scope = app.Services.CreateScope())
         {
         await SeedData.SeedUsersAsync(db);
         await CatalogSeed.InitializeAsync(db);
+        await ScheduleSeed.InitializeAsync(db);
     }
 }
 
@@ -154,5 +157,7 @@ app.MapControllers();
 app.Run();
 
 public partial class Program { }
+
+
 
 

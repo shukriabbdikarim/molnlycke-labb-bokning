@@ -15,6 +15,8 @@ public class LabDbContext : DbContext
     public DbSet<LabAssignment> LabAssignments => Set<LabAssignment>();
     public DbSet<Instrument> Instruments => Set<Instrument>();
     public DbSet<Training> Trainings => Set<Training>();
+    public DbSet<Booking> Bookings => Set<Booking>();
+    public DbSet<Availability> Availabilities => Set<Availability>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -27,6 +29,30 @@ public class LabDbContext : DbContext
         modelBuilder.Entity<User>()
             .Property(u => u.Name).HasMaxLength(100);
 
+        modelBuilder.Entity<Booking>()
+            .HasOne<User>().WithMany()
+            .HasForeignKey(b => b.UserId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<Booking>()
+            .HasOne<Instrument>().WithMany()
+            .HasForeignKey(b => b.InstrumentId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<Booking>()
+            .HasIndex(b => new { b.InstrumentId, b.StartUtc, b.EndUtc });
+
+        modelBuilder.Entity<Booking>()
+            .HasIndex(b => new { b.UserId, b.StartUtc });
+
+        modelBuilder.Entity<Availability>()
+            .HasOne<Instrument>().WithMany()
+            .HasForeignKey(a => a.InstrumentId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<Availability>()
+            .HasIndex(a => new { a.InstrumentId, a.Day, a.StartHour })
+            .IsUnique();
         modelBuilder.Entity<Laboratory>()
             .HasIndex(l => l.Name).IsUnique();
 
@@ -74,3 +100,4 @@ public class LabDbContext : DbContext
             .HasFilter("\"RevokedAtUtc\" IS NULL");
     }
 }
+
