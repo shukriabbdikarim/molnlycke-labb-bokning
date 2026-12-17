@@ -147,3 +147,10 @@ Resultat: 77 godkända automatiska testfall och inga lintfel.
 - Registrering, redigering och urbruktagning verifierades manuellt i webbläsaren.
 - Samtliga 81 automatiserade tester godkändes.
 - Frontend byggdes utan fel eller lintvarningar.
+
+## 2026-12-17 – Docker och containerisering
+- AI användes som stöd för Dockerfile, Docker Compose och konfiguration.
+- Frontend och backend byggdes tillsammans i en container.
+- Inloggning och instrumentöversikt verifierades manuellt.
+- Databasen verifierades genom att en bokning fanns kvar efter att containern återskapades.
+- JWT-nyckeln lagras utanför versionshanteringen.

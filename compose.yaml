@@ -1,0 +1,16 @@
+services:
+  labbportalen:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__LabDb: "Data Source=/app/data/labbportalen.db"
+      Jwt__Key: "${JWT_KEY:?JWT_KEY must be configured}"
+      Demo__Enabled: "true"
+    volumes:
+      - labbdata:/app/data
+    restart: unless-stopped
+
+volumes:
+  labbdata:
