@@ -1,5 +1,6 @@
 ﻿import { useEffect, useState } from "react";
 import { api } from "./api";
+import BookingForm from "./BookingForm";
 
 type Laboratory = {
     id: number;
@@ -33,6 +34,7 @@ export default function InstrumentCatalog({
     const [labs, setLabs] = useState<Laboratory[]>([]);
     const [instruments, setInstruments] = useState<Instrument[]>([]);
     const [labId, setLabId] = useState("");
+    const [selected, setSelected] = useState<number | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
@@ -132,6 +134,28 @@ export default function InstrumentCatalog({
                                         : "Kan inte bokas"}
                                 </strong>
                             )}
+                            {role === "Researcher" && item.canBook && (
+                                <>
+                                    <button
+                                        type="button"
+                                        onClick={() => setSelected(
+                                            selected === item.id ? null : item.id
+                                        )}
+                                    >
+                                        {selected === item.id
+                                            ? "Stäng bokning"
+                                            : "Boka instrument"}
+                                    </button>
+
+                                    {selected === item.id && (
+                                        <BookingForm
+                                            token={token}
+                                            instrumentId={item.id}
+                                            requiresApproval={item.requiresApproval}
+                                        />
+                                    )}
+                                </>
+                            )}
                         </article>
                     ))}
                 </div>
@@ -139,3 +163,4 @@ export default function InstrumentCatalog({
         </section>
     );
 }
+

@@ -9,7 +9,7 @@ namespace Labbportalen.IntegrationTests;
 
 public class CatalogTests
 {
-    private static async Task LoginAsync(
+    internal static async Task LoginAsync(
         HttpClient client, string email)
     {
         var response = await client.PostAsJsonAsync(
@@ -118,3 +118,4 @@ public class CatalogTests
         Assert.Equal(HttpStatusCode.NotFound, filter.StatusCode);
     }
 }
+

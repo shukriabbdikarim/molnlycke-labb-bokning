@@ -122,3 +122,37 @@ select {
 }
 .training-good { color: #166534; }
 .training-warning { color: #92400e; }
+
+.booking-form {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #dbe3eb;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.booking-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-weight: 600;
+}
+
+.booking-form select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #b9c5d0;
+    border-radius: 6px;
+    background: white;
+}
+
+.instrument > button {
+    display: block;
+    margin-top: 16px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
