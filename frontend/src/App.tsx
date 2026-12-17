@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { api } from "./api";
 import "./App.css";
+import InstrumentCatalog from "./InstrumentCatalog";
 
 type UserInfo = {
     id: number;
@@ -82,9 +83,7 @@ function App() {
                 <main className="dashboard">
                     <h1>{pageTitles[session.user.role]}</h1>
                     <p>Välkommen, {session.user.name}!</p>
-                    <div className="panel">
-                        Inloggad som {roleNames[session.user.role]}.
-                    </div>
+                    <InstrumentCatalog token={session.token} role={session.user.role} />
                 </main>
             </div>
         );
@@ -132,3 +131,5 @@ function App() {
 }
 
 export default App;
+
+

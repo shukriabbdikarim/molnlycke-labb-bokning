@@ -24,6 +24,7 @@ builder.Services.AddDbContext<LabDbContext>(
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IPasswordVerifier, PasswordService>();
 builder.Services.AddScoped<AuthService>();
+builder.Services.AddScoped<ICatalogRepository, CatalogRepository>();
 builder.Services.AddScoped<JwtService>();
 
 builder.Services.AddSingleton<JwtSettings>(services =>
@@ -136,7 +137,10 @@ using (var scope = app.Services.CreateScope())
 
     if (app.Environment.IsDevelopment()
         || app.Configuration.GetValue<bool>("Demo:Enabled"))
+        {
         await SeedData.SeedUsersAsync(db);
+        await CatalogSeed.InitializeAsync(db);
+    }
 }
 
 app.UseRouting();
@@ -150,3 +154,5 @@ app.MapControllers();
 app.Run();
 
 public partial class Program { }
+
+

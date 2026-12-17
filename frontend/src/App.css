@@ -74,3 +74,51 @@ button:disabled { opacity: .6; cursor: not-allowed; }
     border: 1px solid #dde5ed;
     border-radius: 10px;
 }
+
+.filter-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 24px 0;
+}
+select {
+    font: inherit;
+    padding: 10px 12px;
+    border: 1px solid #aebdcb;
+    border-radius: 6px;
+    color: #172b4d;
+    background: white;
+}
+.instrument-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 20px;
+}
+.instrument-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.instrument h2 {
+    font-size: 20px;
+    margin: 0;
+}
+.status {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+.status.good {
+    color: #166534;
+    background: #dcfce7;
+}
+.status.bad {
+    color: #991b1b;
+    background: #fee2e2;
+}
+.training-good { color: #166534; }
+.training-warning { color: #92400e; }
