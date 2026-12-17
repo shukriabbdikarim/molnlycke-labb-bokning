@@ -1,4 +1,5 @@
-﻿import StatisticsPanel from "./StatisticsPanel";
+﻿import AdminInstruments from "./AdminInstruments";
+import StatisticsPanel from "./StatisticsPanel";
 import DriftManagement from "./DriftManagement";
 import NotificationsPanel from "./NotificationsPanel";
 import TrainingPanel from "./TrainingPanel";
@@ -168,6 +169,8 @@ function App() {
                         ? <MyBookings token={session.token} />
                         : session.user.role === "LabManager" && page === "approval"
                             ? <BookingApprovals token={session.token} />
+                            : session.user.role === "Admin"
+                            ? <AdminInstruments token={session.token} />
                             : <InstrumentCatalog token={session.token} role={session.user.role} />
                     }
                 </main>
@@ -217,6 +220,7 @@ function App() {
 }
 
 export default App;
+
 
 
 

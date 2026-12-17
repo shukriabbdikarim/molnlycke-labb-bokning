@@ -60,7 +60,7 @@ public class FaultStore : IFaultStore
                 UserId = booking.UserId,
                 BookingId = booking.Id,
                 FaultReportId = reportId,
-                Message = $"{instrument.Name} är ur drift. " +
+                Message = $"{instrument.Name} är inte tillgängligt. " +
                     "Din bokning är berörd. Du kan avboka " +
                     "eller välja ett annat instrument.",
                 CreatedAtUtc = now
@@ -92,8 +92,8 @@ public class FaultStore : IFaultStore
 
         instrument.Status = status;
 
-        if (status == InstrumentStatus.OutOfService &&
-            previousStatus != InstrumentStatus.OutOfService)
+        if ((status == InstrumentStatus.OutOfService || status == InstrumentStatus.Retired) &&
+            previousStatus != status)
         {
             await MarkAffectedAsync(instrument, now, null);
         }
@@ -165,3 +165,4 @@ public class FaultStore : IFaultStore
         return result;
     }
 }
+
