@@ -87,3 +87,11 @@ AI användes som stöd för kodförslag, felsökning av databasfrågor och testf
 Jag verifierade godkännande och avslag i webbläsaren samt körde automatiska tester av bokningskrav och laboratoriebehörigheter.
 
 Resultat: 46 godkända automatiska testfall och inga lintfel.
+
+## Del B – US-2.1 Tilldela utbildningsbehörighet
+
+AI användes som stöd för kodförslag och testfall.
+
+Jag verifierade registreringen i webbläsaren och kontrollerade att utbildningsbehörigheten endast gäller det valda instrumentet. Registrerande användare och tidpunkt sparas.
+
+Resultat: 50 godkända automatiska testfall och inga lintfel.

@@ -31,6 +31,8 @@ builder.Services.AddScoped<IBookingHistoryStore, BookingHistoryStore>();
 builder.Services.AddScoped<BookingHistoryService>();
 builder.Services.AddScoped<IBookingApprovalStore, BookingApprovalStore>();
 builder.Services.AddScoped<BookingApprovalService>();
+builder.Services.AddScoped<ITrainingStore, TrainingStore>();
+builder.Services.AddScoped<TrainingService>();
 builder.Services.AddScoped<JwtService>();
 
 builder.Services.AddSingleton<JwtSettings>(services =>
@@ -161,6 +163,7 @@ app.MapControllers();
 app.Run();
 
 public partial class Program { }
+
 
 
 
