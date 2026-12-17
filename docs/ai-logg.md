@@ -79,3 +79,11 @@ AI användes som stöd för kodförslag, felsökning och testfall.
 Jag verifierade bokningshistoriken och avbokningsfunktionen i webbläsaren samt körde automatiska tester av bokningsregler och behörigheter.
 
 Resultat: 39 godkända automatiska testfall och inga lintfel.
+
+## Del B – US-1.5 Godkänna och avslå bokningar
+
+AI användes som stöd för kodförslag, felsökning av databasfrågor och testfall.
+
+Jag verifierade godkännande och avslag i webbläsaren samt körde automatiska tester av bokningskrav och laboratoriebehörigheter.
+
+Resultat: 46 godkända automatiska testfall och inga lintfel.
