@@ -111,3 +111,11 @@ AI användes som stöd för kodförslag, databasmodellering och testfall.
 Jag verifierade felanmälan och automatisk ändring av driftstatus i webbläsaren. Jag kontrollerade även att berörda bokningar markerades utan att raderas eller automatiskt avbokas.
 
 Resultat: 60 godkända automatiska testfall och inga lintfel.
+
+## Del B – US-2.4 Notifikationer
+
+AI användes som stöd för kodförslag och testfall.
+
+Jag verifierade att notiser visas vid inloggning, att de går att markera som lästa och att forskaren kan navigera till sina berörda bokningar. Automatiska tester verifierade ägarskap och manuell hantering av bokningar.
+
+Resultat: 64 godkända automatiska testfall och inga lintfel.

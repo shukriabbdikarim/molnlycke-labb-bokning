@@ -184,3 +184,20 @@ button:disabled {
     font: inherit;
     box-sizing: border-box;
 }
+
+.notifications-panel {
+    margin: 20px 0;
+}
+
+.notification-item {
+    background: white;
+    padding: 16px;
+    margin-bottom: 12px;
+    border: 1px solid #dbe3eb;
+    border-radius: 8px;
+}
+
+.notification-item.unread {
+    background: #fffbeb;
+    border-left: 4px solid #d97706;
+}
