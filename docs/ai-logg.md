@@ -71,3 +71,11 @@ Under arbetet med instrumentbokningen använde jag AI som stöd för kodförslag
 Jag körde och verifierade koden lokalt samt kontrollerade funktionaliteten mot acceptanskriterierna.
 
 Resultat: 16 godkända enhetstestfall, 20 godkända integrationstestfall och inga lintfel.
+
+## Del B – US-1.4 Visa och avboka egna bokningar
+
+AI användes som stöd för kodförslag, felsökning och testfall.
+
+Jag verifierade bokningshistoriken och avbokningsfunktionen i webbläsaren samt körde automatiska tester av bokningsregler och behörigheter.
+
+Resultat: 39 godkända automatiska testfall och inga lintfel.

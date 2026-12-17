@@ -1,3 +1,4 @@
+﻿import MyBookings from "./MyBookings";
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { api } from "./api";
@@ -68,6 +69,8 @@ function App() {
         }
     }
 
+    const [page, setPage] = useState<"catalog" | "bookings">("catalog");
+
     if (session) {
         return (
             <div className="portal">
@@ -75,15 +78,37 @@ function App() {
                     <strong>Labbportalen</strong>
                     <div className="account">
                         <span>{roleNames[session.user.role]}</span>
-                        <button onClick={() => setSession(null)}>
+                        <button onClick={() => { setSession(null); setPage("catalog"); }}>
                             Logga ut
                         </button>
                     </div>
                 </header>
                 <main className="dashboard">
-                    <h1>{pageTitles[session.user.role]}</h1>
+                    <h1>{session.user.role === "Researcher" && page === "bookings" ? "Mina bokningar" : pageTitles[session.user.role]}</h1>
                     <p>Välkommen, {session.user.name}!</p>
-                    <InstrumentCatalog token={session.token} role={session.user.role} />
+                    {session.user.role === "Researcher" && (
+                        <nav className="portal-nav">
+                            <button
+                                type="button"
+                                aria-pressed={page === "catalog"}
+                                onClick={() => setPage("catalog")}
+                            >
+                                Instrumentöversikt
+                            </button>
+                            <button
+                                type="button"
+                                aria-pressed={page === "bookings"}
+                                onClick={() => setPage("bookings")}
+                            >
+                                Mina bokningar
+                            </button>
+                        </nav>
+                    )}
+
+                    {session.user.role === "Researcher" && page === "bookings"
+                        ? <MyBookings token={session.token} />
+                        : <InstrumentCatalog token={session.token} role={session.user.role} />
+                    }
                 </main>
             </div>
         );
@@ -131,5 +156,6 @@ function App() {
 }
 
 export default App;
+
 
 

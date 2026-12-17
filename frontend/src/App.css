@@ -156,3 +156,16 @@ button:disabled {
     opacity: 0.5;
     cursor: not-allowed;
 }
+
+.portal-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.portal-nav button[aria-pressed="false"] {
+    background: white;
+    color: #185e9c;
+    border: 1px solid #185e9c;
+}
