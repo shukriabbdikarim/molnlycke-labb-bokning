@@ -103,3 +103,11 @@ AI användes som stöd för kodförslag, felsökning och testfall.
 Jag verifierade återkallning av utbildningsbehörighet och kontrollerade i webbläsaren att forskaren inte längre kunde boka instrumentet. Historik, ansvarig användare och tidpunkt behålls.
 
 Resultat: 54 godkända automatiska testfall och inga lintfel.
+
+## Del B – US-2.3 Felanmälan
+
+AI användes som stöd för kodförslag, databasmodellering och testfall.
+
+Jag verifierade felanmälan och automatisk ändring av driftstatus i webbläsaren. Jag kontrollerade även att berörda bokningar markerades utan att raderas eller automatiskt avbokas.
+
+Resultat: 60 godkända automatiska testfall och inga lintfel.

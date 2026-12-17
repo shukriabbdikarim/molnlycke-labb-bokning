@@ -80,6 +80,43 @@ namespace Labbportalen.Infrastructure.Migrations
                     b.ToTable("Bookings");
                 });
 
+            modelBuilder.Entity("Labbportalen.Domain.FaultReport", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("InstrumentId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("ReportedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("ReportedByUserId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("ResolvedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("ResolvedByUserId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ReportedByUserId");
+
+                    b.HasIndex("ResolvedByUserId");
+
+                    b.HasIndex("InstrumentId", "ReportedAtUtc");
+
+                    b.ToTable("FaultReports");
+                });
+
             modelBuilder.Entity("Labbportalen.Domain.Instrument", b =>
                 {
                     b.Property<int>("Id")
@@ -142,6 +179,43 @@ namespace Labbportalen.Infrastructure.Migrations
                         .IsUnique();
 
                     b.ToTable("Laboratories");
+                });
+
+            modelBuilder.Entity("Labbportalen.Domain.Notification", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("BookingId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("FaultReportId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("ReadAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BookingId");
+
+                    b.HasIndex("FaultReportId");
+
+                    b.HasIndex("UserId", "ReadAtUtc");
+
+                    b.ToTable("Notifications");
                 });
 
             modelBuilder.Entity("Labbportalen.Domain.Training", b =>
@@ -242,6 +316,26 @@ namespace Labbportalen.Infrastructure.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Labbportalen.Domain.FaultReport", b =>
+                {
+                    b.HasOne("Labbportalen.Domain.Instrument", null)
+                        .WithMany()
+                        .HasForeignKey("InstrumentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Labbportalen.Domain.User", null)
+                        .WithMany()
+                        .HasForeignKey("ReportedByUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Labbportalen.Domain.User", null)
+                        .WithMany()
+                        .HasForeignKey("ResolvedByUserId")
+                        .OnDelete(DeleteBehavior.Restrict);
+                });
+
             modelBuilder.Entity("Labbportalen.Domain.Instrument", b =>
                 {
                     b.HasOne("Labbportalen.Domain.Laboratory", null)
@@ -258,6 +352,26 @@ namespace Labbportalen.Infrastructure.Migrations
                         .HasForeignKey("LaboratoryId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.HasOne("Labbportalen.Domain.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Labbportalen.Domain.Notification", b =>
+                {
+                    b.HasOne("Labbportalen.Domain.Booking", null)
+                        .WithMany()
+                        .HasForeignKey("BookingId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Labbportalen.Domain.FaultReport", null)
+                        .WithMany()
+                        .HasForeignKey("FaultReportId")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("Labbportalen.Domain.User", null)
                         .WithMany()

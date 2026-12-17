@@ -174,3 +174,13 @@ button:disabled {
     background: #991b1b;
     color: white;
 }
+
+.booking-form textarea {
+    width: 100%;
+    padding: 10px;
+    resize: vertical;
+    border: 1px solid #b9c5d0;
+    border-radius: 6px;
+    font: inherit;
+    box-sizing: border-box;
+}

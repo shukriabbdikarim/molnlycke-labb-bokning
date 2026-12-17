@@ -15,11 +15,61 @@ public class LabDbContext : DbContext
     public DbSet<LabAssignment> LabAssignments => Set<LabAssignment>();
     public DbSet<Instrument> Instruments => Set<Instrument>();
     public DbSet<Training> Trainings => Set<Training>();
+    public DbSet<FaultReport> FaultReports => Set<FaultReport>();
+    public DbSet<Notification> Notifications => Set<Notification>();
+
     public DbSet<Booking> Bookings => Set<Booking>();
     public DbSet<Availability> Availabilities => Set<Availability>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+
+        modelBuilder.Entity<FaultReport>(entity =>
+        {
+            entity.HasKey(x => x.Id);
+
+            entity.Property(x => x.Description)
+                .IsRequired().HasMaxLength(1000);
+
+            entity.HasOne<Instrument>().WithMany()
+                .HasForeignKey(x => x.InstrumentId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne<User>().WithMany()
+                .HasForeignKey(x => x.ReportedByUserId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne<User>().WithMany()
+                .HasForeignKey(x => x.ResolvedByUserId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasIndex(x => new
+                { x.InstrumentId, x.ReportedAtUtc });
+        });
+
+        modelBuilder.Entity<Notification>(entity =>
+        {
+            entity.HasKey(x => x.Id);
+
+            entity.Property(x => x.Message)
+                .IsRequired().HasMaxLength(1000);
+
+            entity.HasOne<User>().WithMany()
+                .HasForeignKey(x => x.UserId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne<Booking>().WithMany()
+                .HasForeignKey(x => x.BookingId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne<FaultReport>().WithMany()
+                .HasForeignKey(x => x.FaultReportId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasIndex(x => new
+                { x.UserId, x.ReadAtUtc });
+        });
+
         modelBuilder.Entity<User>()
             .HasIndex(u => u.Email).IsUnique();
 
@@ -100,4 +150,5 @@ public class LabDbContext : DbContext
             .HasFilter("\"RevokedAtUtc\" IS NULL");
     }
 }
+
 
