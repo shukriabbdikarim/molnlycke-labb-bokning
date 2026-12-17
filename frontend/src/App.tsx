@@ -1,4 +1,5 @@
-﻿import TrainingPanel from "./TrainingPanel";
+﻿import NotificationsPanel from "./NotificationsPanel";
+import TrainingPanel from "./TrainingPanel";
 import BookingApprovals from "./BookingApprovals";
 import MyBookings from "./MyBookings";
 import { useEffect, useState } from "react";
@@ -88,6 +89,13 @@ function App() {
                 <main className="dashboard">
                     <h1>{session.user.role === "Researcher" && page === "bookings" ? "Mina bokningar" : pageTitles[session.user.role]}</h1>
                     <p>Välkommen, {session.user.name}!</p>
+
+                    {session.user.role === "Researcher" && (
+                        <NotificationsPanel
+                            token={session.token}
+                            onBookings={() => setPage("bookings")}
+                        />
+                    )}
                     {session.user.role === "Researcher" && (
                         <nav className="portal-nav">
                             <button
@@ -191,6 +199,7 @@ function App() {
 }
 
 export default App;
+
 
 
 
