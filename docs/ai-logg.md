@@ -63,13 +63,3 @@ Min utgångspunkt var att följa kundkraven och den tekniska planen från Del A.
 Jag körde kommandona lokalt, kontrollerade byggresultaten och testade inloggningen för de tre rollerna i både API:et och webbläsaren. Jag kontrollerade också att obehöriga anrop och upprepade inloggningsförsök nekades.
 
 Resultat: 7 godkända enhetstestfall, 7 godkända integrationstestfall och inga lintfel.
-
-## Del B - US-1.1 Inloggning (17 december 2026)
-
-Jag använde ChatGPT för stegvis vägledning, kodförslag och felsökning av .NET-installationen, inloggningen, databasen, React och testerna.
-
-Min utgångspunkt var att följa kundkraven och den tekniska planen från Del A.
-
-Jag körde kommandona lokalt, kontrollerade byggresultaten och testade inloggningen för de tre rollerna i både API:et och webbläsaren. Jag kontrollerade också att obehöriga anrop och upprepade inloggningsförsök nekades.
-
-Resultat: 7 godkända enhetstestfall, 7 godkända integrationstestfall och inga lintfel.
