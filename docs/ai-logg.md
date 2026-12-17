@@ -135,3 +135,9 @@ AI användes som stöd för kodförslag, beräkningar och testfall.
 Jag verifierade statistikvyn med sparade bokningar i den lokala testdatabasen och jämförde nyttjandegraden med manuella beräkningar.
 
 Resultat: 77 godkända automatiska testfall och inga lintfel.
+
+## 2026-12-17 – US-3.2 Hantera instrument
+- AI användes som stöd för kodförslag, administration av instrument och integrationstester.
+- Registrering, redigering och urbruktagning verifierades manuellt i webbläsaren.
+- Samtliga 81 automatiserade tester godkändes.
+- Frontend byggdes utan fel eller lintvarningar.

@@ -234,3 +234,12 @@ button:disabled {
 .statistics-table th {
     background: #e8eff6;
 }
+
+.booking-form .admin-approval {
+    flex-direction: row;
+    align-items: center;
+}
+
+.admin-approval input {
+    width: auto;
+}
