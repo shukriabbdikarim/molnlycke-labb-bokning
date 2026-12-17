@@ -141,3 +141,9 @@ Resultat: 77 godkända automatiska testfall och inga lintfel.
 - Registrering, redigering och urbruktagning verifierades manuellt i webbläsaren.
 - Samtliga 81 automatiserade tester godkändes.
 - Frontend byggdes utan fel eller lintvarningar.
+
+## 2026-12-17 – US-3.2 Hantera instrument
+- AI användes som stöd för kodförslag, administration av instrument och integrationstester.
+- Registrering, redigering och urbruktagning verifierades manuellt i webbläsaren.
+- Samtliga 81 automatiserade tester godkändes.
+- Frontend byggdes utan fel eller lintvarningar.
