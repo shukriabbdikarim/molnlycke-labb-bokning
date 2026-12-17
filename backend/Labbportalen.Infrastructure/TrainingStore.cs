@@ -96,6 +96,37 @@ public class TrainingStore : ITrainingStore
             t.RevokedAtUtc == null);
     }
 
+    public Task<Training?> FindScopedTrainingAsync(
+        int id, int managerId)
+    {
+        return _db.Trainings.AsNoTracking()
+            .SingleOrDefaultAsync(t =>
+                t.Id == id &&
+                _db.Instruments.Any(i =>
+                    i.Id == t.InstrumentId &&
+                    _db.LabAssignments.Any(a =>
+                        a.UserId == managerId &&
+                        a.LaboratoryId == i.LaboratoryId)));
+    }
+
+    public async Task<bool> RevokeAsync(
+        int id, int managerId, DateTime nowUtc)
+    {
+        var count = await _db.Trainings
+            .Where(t => t.Id == id &&
+                t.RevokedAtUtc == null &&
+                _db.Instruments.Any(i =>
+                    i.Id == t.InstrumentId &&
+                    _db.LabAssignments.Any(a =>
+                        a.UserId == managerId &&
+                        a.LaboratoryId == i.LaboratoryId)))
+            .ExecuteUpdateAsync(setters => setters
+                .SetProperty(t => t.RevokedByUserId, (int?)managerId)
+                .SetProperty(t => t.RevokedAtUtc, (DateTime?)nowUtc));
+
+        return count == 1;
+    }
+
     public async Task<int> AddAsync(Training training)
     {
         _db.Trainings.Add(training);
@@ -117,3 +148,4 @@ public class TrainingStore : ITrainingStore
         return result;
     }
 }
+

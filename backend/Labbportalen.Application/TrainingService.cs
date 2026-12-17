@@ -46,6 +46,12 @@ public interface ITrainingStore
     Task<bool> HasActiveTrainingAsync(
         int userId, int instrumentId);
 
+    Task<Training?> FindScopedTrainingAsync(
+        int id, int managerId);
+
+    Task<bool> RevokeAsync(
+        int id, int managerId, DateTime nowUtc);
+
     Task<int> AddAsync(Training training);
 
     Task<TrainingResult> InTransactionAsync(
@@ -70,6 +76,38 @@ public class TrainingService
         int userId, string role)
     {
         return _store.ListAsync(userId, role);
+    }
+
+    public Task<TrainingResult> RevokeAsync(
+        int id, int managerId, string role)
+    {
+        if (role != Roles.LabManager)
+            return Task.FromResult(new TrainingResult(
+                403, "Åtgärden är inte tillåten."));
+
+        return _store.InTransactionAsync(async () =>
+        {
+            var training = await _store.FindScopedTrainingAsync(
+                id, managerId);
+
+            if (training is null)
+                return new TrainingResult(
+                    404, "Utbildningen finns inte.");
+
+            if (training.RevokedAtUtc.HasValue)
+                return new TrainingResult(
+                    409, "Utbildningen är redan återkallad.");
+
+            var revoked = await _store.RevokeAsync(
+                id, managerId, DateTime.UtcNow);
+
+            if (!revoked)
+                return new TrainingResult(
+                    409, "Utbildningen kunde inte återkallas.");
+
+            return new TrainingResult(
+                204, "Utbildningsbehörigheten har återkallats.");
+        });
     }
 
     public Task<TrainingResult> GrantAsync(
@@ -116,3 +154,4 @@ public class TrainingService
         });
     }
 }
+

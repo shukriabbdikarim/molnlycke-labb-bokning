@@ -45,6 +45,20 @@ public class TrainingController : ControllerBase
         return Ok(await _service.GetResearchersAsync());
     }
 
+    [HttpPatch("{id:int}/revoke")]
+    [Authorize(Roles = Roles.LabManager)]
+    public async Task<IActionResult> Revoke(int id)
+    {
+        var result = await _service.RevokeAsync(
+            id, UserId, Roles.LabManager);
+
+        if (result.StatusCode == 204)
+            return NoContent();
+
+        return StatusCode(result.StatusCode,
+            new { message = result.Message });
+    }
+
     [HttpPost]
     [Authorize(Roles = Roles.LabManager)]
     public async Task<IActionResult> Grant(
@@ -56,3 +70,4 @@ public class TrainingController : ControllerBase
         return StatusCode(result.StatusCode, result);
     }
 }
+
