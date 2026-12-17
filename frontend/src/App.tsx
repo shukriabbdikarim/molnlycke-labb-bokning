@@ -1,4 +1,5 @@
-﻿import BookingApprovals from "./BookingApprovals";
+﻿import TrainingPanel from "./TrainingPanel";
+import BookingApprovals from "./BookingApprovals";
 import MyBookings from "./MyBookings";
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
@@ -70,7 +71,7 @@ function App() {
         }
     }
 
-    const [page, setPage] = useState<"catalog" | "bookings" | "approval">("catalog");
+    const [page, setPage] = useState<"catalog" | "bookings" | "approval" | "training">("catalog");
 
     if (session) {
         return (
@@ -103,6 +104,12 @@ function App() {
                             >
                                 Mina bokningar
                             </button>
+                            <button
+                                aria-pressed={page === "training"}
+                                onClick={() => setPage("training")}
+                            >
+                                Utbildningsbehörigheter
+                            </button>
                         </nav>
                     )}
 
@@ -120,10 +127,18 @@ function App() {
                             >
                                 Hantera bokningar
                             </button>
+                            <button
+                                aria-pressed={page === "training"}
+                                onClick={() => setPage("training")}
+                            >
+                                Utbildningsbehörigheter
+                            </button>
                         </nav>
                     )}
 
-                    {session.user.role === "Researcher" && page === "bookings"
+                    {page === "training" && (session.user.role === "Researcher" || session.user.role === "LabManager")
+                        ? <TrainingPanel token={session.token} role={session.user.role} />
+                        : session.user.role === "Researcher" && page === "bookings"
                         ? <MyBookings token={session.token} />
                         : session.user.role === "LabManager" && page === "approval"
                             ? <BookingApprovals token={session.token} />
@@ -176,6 +191,7 @@ function App() {
 }
 
 export default App;
+
 
 
 
