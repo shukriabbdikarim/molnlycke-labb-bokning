@@ -154,3 +154,15 @@ Resultat: 77 godkända automatiska testfall och inga lintfel.
 - Inloggning och instrumentöversikt verifierades manuellt.
 - Databasen verifierades genom att en bokning fanns kvar efter att containern återskapades.
 - JWT-nyckeln lagras utanför versionshanteringen.
+
+## 2026-12-17 – Slutleverans
+
+AI-verktyg: ChatGPT.
+
+AI användes för kodförslag, PowerShell-kommandon, konfigurering av Docker och Railway, förslag till CI/CD-konfiguration samt stöd med säkerhetsgranskning och dokumentation.
+
+Jag genomförde kommandona i projektmiljön, konfigurerade Railway och GitHub samt kontrollerade resultaten genom automatiserade tester, API-anrop och applikationen i webbläsaren.
+
+Hemliga nycklar hanterades separat från källkoden. Exponerade token behövde ersättas med nya.
+
+Den automatiska driftsättningen via GitHub Actions konfigurerades inför slutleveransen och ska verifieras efter sammanslagning till main.

@@ -132,3 +132,99 @@ Manuell kontroll för Mikroskop: 2 / 45 x 100 = 4,44 %.
 Resultatet överensstämmer med statistikvyn.
 
 Mätningen avser fiktiv testdata och bekräftad bokad tid, inte faktisk användning. Resultaten visar systemets funktionalitet, inte en uppmätt förbättring av kundens verkliga verksamhet.
+
+## Del B – Slutleverans
+
+### Driftsatt applikation
+
+- Labbportalen: https://molnlycke-labb-bokning-production.up.railway.app/
+- Hälsokontroll: https://molnlycke-labb-bokning-production.up.railway.app/health
+
+Applikationen är driftsatt på Railway med HTTPS, Docker och en beständig SQLite-volym.
+
+### Demokonton
+
+| Roll | E-post |
+|---|---|
+| Forskare – Anna | forskare@labb.example |
+| Forskare – Erik | forskare2@labb.example |
+| Labbchef | labbchef@labb.example |
+| Administratör | admin@labb.example |
+
+Gemensamt demolösenord: `Demo!Labb2026`
+
+Kontona och verksamhetsinformationen är fiktiva och avsedda för demonstration.
+
+### Lokal körning med Docker
+
+Förutsättning: Docker Desktop med Docker Compose.
+
+Kör följande i PowerShell från projektets rot för att skapa en lokal JWT-nyckel om en .env-fil inte redan finns:
+
+```powershell
+if (-not (Test-Path .env)) {
+    $bytes = New-Object byte[] 64
+    $rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+    $rng.GetBytes($bytes)
+    $rng.Dispose()
+    "JWT_KEY=$([Convert]::ToBase64String($bytes))" | Set-Content -Encoding ASCII .env
+}
+docker compose up --build -d
+```
+
+Öppna http://localhost:8080.
+
+Stoppa applikationen med:
+
+```powershell
+docker compose down
+```
+
+Databasen bevaras i Docker-volymen. Lokal databas och Railway-databas är separata.
+
+### Tester och kvalitetssäkring
+
+- 81 godkända automatiserade tester.
+- 20 enhetstester och 61 integrationstester.
+- Frontend kontrollerad med lint och produktionsbygge.
+- Docker-bygge och inloggning verifierade.
+- Lokal databaslagring verifierad efter återskapande av container.
+
+Kör tester lokalt med:
+
+```powershell
+dotnet test
+npm --prefix frontend ci
+npm --prefix frontend run lint
+npm --prefix frontend run build
+```
+
+### CI/CD
+
+GitHub Actions bygger och testar backend och frontend.
+Ett separat deploy-jobb är konfigurerat för driftsättning till Railway efter godkända tester vid ändringar på main.
+
+Driftsättningsnyckeln lagras som en GitHub Actions-secret.
+
+### Leveransomfattning
+
+- Samtliga 11 Must-user stories implementerade.
+- Should US3.2 för instrumentadministration implementerad.
+- US3.1 och US3.3 kvarstår som möjliga vidareutvecklingar.
+
+### Dokumentation
+
+- [Teknisk plan](docs/06-teknisk-plan.md)
+- [Säkerhetsgranskning](docs/sakerhetsgranskning.md)
+- [AI-logg](docs/ai-logg.md)
+
+### Begränsningar
+
+Systemet är en demonstrationsapplikation med fiktiva uppgifter.
+Railways tillgänglighet beror på aktuell plan och tillgängliga krediter.
+SQLite används med en instans och beständig volym.
+Railway-containern körs med root-behörighet för volymåtkomst, vilket bör förbättras inför verklig produktionsdrift.
+
+## Slutreflektion
+
+- [Reflektion över Del B](docs/reflektion.md)
