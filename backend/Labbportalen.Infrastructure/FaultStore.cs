@@ -16,21 +16,37 @@ public class FaultStore : IFaultStore
 
     public Task<Instrument?> FindInstrumentAsync(int id)
     {
-        return _db.Instruments.SingleOrDefaultAsync(
-            i => i.Id == id);
+        return _db.Instruments.SingleOrDefaultAsync(i => i.Id == id);
     }
 
-    public async Task<int> ReportAsync(
-        FaultReport report, Instrument instrument)
+    public Task<Instrument?> FindScopedInstrumentAsync(
+        int id, int managerId)
     {
-        instrument.Status = InstrumentStatus.OutOfService;
+        return _db.Instruments.SingleOrDefaultAsync(i =>
+            i.Id == id &&
+            _db.LabAssignments.Any(a =>
+                a.UserId == managerId &&
+                a.LaboratoryId == i.LaboratoryId));
+    }
 
-        _db.FaultReports.Add(report);
-        await _db.SaveChangesAsync();
+    public Task<FaultReport?> FindScopedReportAsync(
+        int id, int managerId)
+    {
+        return _db.FaultReports.SingleOrDefaultAsync(r =>
+            r.Id == id &&
+            _db.Instruments.Any(i =>
+                i.Id == r.InstrumentId &&
+                _db.LabAssignments.Any(a =>
+                    a.UserId == managerId &&
+                    a.LaboratoryId == i.LaboratoryId)));
+    }
 
+    private async Task MarkAffectedAsync(
+        Instrument instrument, DateTime now, int? reportId)
+    {
         var bookings = await _db.Bookings.Where(b =>
             b.InstrumentId == instrument.Id &&
-            b.StartUtc > report.ReportedAtUtc &&
+            b.StartUtc > now &&
             (b.Status == BookingStatus.Confirmed ||
              b.Status == BookingStatus.Pending))
             .ToListAsync();
@@ -43,21 +59,63 @@ public class FaultStore : IFaultStore
             {
                 UserId = booking.UserId,
                 BookingId = booking.Id,
-                FaultReportId = report.Id,
+                FaultReportId = reportId,
                 Message = $"{instrument.Name} är ur drift. " +
                     "Din bokning är berörd. Du kan avboka " +
                     "eller välja ett annat instrument.",
-                CreatedAtUtc = report.ReportedAtUtc
+                CreatedAtUtc = now
             });
         }
+    }
+
+    public async Task<int> ReportAsync(
+        FaultReport report, Instrument instrument)
+    {
+        instrument.Status = InstrumentStatus.OutOfService;
+
+        _db.FaultReports.Add(report);
+        await _db.SaveChangesAsync();
+
+        await MarkAffectedAsync(
+            instrument, report.ReportedAtUtc, report.Id);
 
         await _db.SaveChangesAsync();
 
         return report.Id;
     }
 
-    public async Task<List<FaultReportDto>> ListAsync(
-        int managerId)
+    public async Task ChangeStatusAsync(
+        Instrument instrument, string status, int managerId)
+    {
+        var previousStatus = instrument.Status;
+        var now = DateTime.UtcNow;
+
+        instrument.Status = status;
+
+        if (status == InstrumentStatus.OutOfService &&
+            previousStatus != InstrumentStatus.OutOfService)
+        {
+            await MarkAffectedAsync(instrument, now, null);
+        }
+
+        if (status == InstrumentStatus.Active)
+        {
+            var reports = await _db.FaultReports
+                .Where(r => r.InstrumentId == instrument.Id &&
+                    r.ResolvedAtUtc == null)
+                .ToListAsync();
+
+            foreach (var report in reports)
+            {
+                report.ResolvedAtUtc = now;
+                report.ResolvedByUserId = managerId;
+            }
+        }
+
+        await _db.SaveChangesAsync();
+    }
+
+    public async Task<List<FaultReportDto>> ListAsync(int managerId)
     {
         var rows = await (
             from report in _db.FaultReports.AsNoTracking()

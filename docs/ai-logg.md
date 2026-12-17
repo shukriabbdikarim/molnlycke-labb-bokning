@@ -119,3 +119,11 @@ AI användes som stöd för kodförslag och testfall.
 Jag verifierade att notiser visas vid inloggning, att de går att markera som lästa och att forskaren kan navigera till sina berörda bokningar. Automatiska tester verifierade ägarskap och manuell hantering av bokningar.
 
 Resultat: 64 godkända automatiska testfall och inga lintfel.
+
+## Del B – US-2.5 Hantera instrumentens driftstatus
+
+AI användes som stöd för kodförslag och testfall.
+
+Jag verifierade labbchefens felhantering och återställning av instrument i webbläsaren samt kontrollerade att forskaren återfick bokningsbehörighet. Automatiska tester verifierade driftstopp och laboratoriebehörigheter.
+
+Resultat: 69 godkända automatiska testfall och inga lintfel.
