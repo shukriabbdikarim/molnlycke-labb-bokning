@@ -1,4 +1,5 @@
-﻿import NotificationsPanel from "./NotificationsPanel";
+﻿import DriftManagement from "./DriftManagement";
+import NotificationsPanel from "./NotificationsPanel";
 import TrainingPanel from "./TrainingPanel";
 import BookingApprovals from "./BookingApprovals";
 import MyBookings from "./MyBookings";
@@ -72,7 +73,7 @@ function App() {
         }
     }
 
-    const [page, setPage] = useState<"catalog" | "bookings" | "approval" | "training">("catalog");
+    const [page, setPage] = useState<"catalog" | "bookings" | "approval" | "training" | "drift">("catalog");
 
     if (session) {
         return (
@@ -136,6 +137,12 @@ function App() {
                                 Hantera bokningar
                             </button>
                             <button
+                                aria-pressed={page === "drift"}
+                                onClick={() => setPage("drift")}
+                            >
+                                Driftstatus och felanmälningar
+                            </button>
+                            <button
                                 aria-pressed={page === "training"}
                                 onClick={() => setPage("training")}
                             >
@@ -144,7 +151,9 @@ function App() {
                         </nav>
                     )}
 
-                    {page === "training" && (session.user.role === "Researcher" || session.user.role === "LabManager")
+                    {page === "drift" && session.user.role === "LabManager"
+                        ? <DriftManagement token={session.token} />
+                        : page === "training" && (session.user.role === "Researcher" || session.user.role === "LabManager")
                         ? <TrainingPanel token={session.token} role={session.user.role} />
                         : session.user.role === "Researcher" && page === "bookings"
                         ? <MyBookings token={session.token} />
@@ -199,6 +208,7 @@ function App() {
 }
 
 export default App;
+
 
 
 

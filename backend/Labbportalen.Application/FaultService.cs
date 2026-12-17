@@ -30,8 +30,23 @@ public record FaultReportDto(
     int? ResolvedByUserId
 );
 
+public class ChangeInstrumentStatusRequest
+{
+    [Required]
+    public string Status { get; set; } = string.Empty;
+}
+
 public interface IFaultStore
 {
+    Task<Instrument?> FindScopedInstrumentAsync(
+        int id, int managerId);
+
+    Task<FaultReport?> FindScopedReportAsync(
+        int id, int managerId);
+
+    Task ChangeStatusAsync(
+        Instrument instrument, string status, int managerId);
+
     Task<Instrument?> FindInstrumentAsync(int id);
 
     Task<int> ReportAsync(
@@ -55,6 +70,66 @@ public class FaultService
     public Task<List<FaultReportDto>> ListAsync(int managerId)
     {
         return _store.ListAsync(managerId);
+    }
+
+    public Task<FaultResult> ChangeStatusAsync(
+        int id, int managerId, string status)
+    {
+        if (status != InstrumentStatus.Active &&
+            status != InstrumentStatus.OutOfService)
+            return Task.FromResult(new FaultResult(
+                400, "Ogiltig driftstatus."));
+
+        return _store.InTransactionAsync(async () =>
+        {
+            var instrument = await _store.FindScopedInstrumentAsync(
+                id, managerId);
+
+            if (instrument is null)
+                return new FaultResult(
+                    404, "Instrumentet finns inte.");
+
+            if (instrument.Status == InstrumentStatus.Retired)
+                return new FaultResult(
+                    409, "Instrumentet är taget ur bruk.");
+
+            await _store.ChangeStatusAsync(
+                instrument, status, managerId);
+
+            return new FaultResult(204, "Driftstatus har uppdaterats.");
+        });
+    }
+
+    public Task<FaultResult> ResolveAsync(int id, int managerId)
+    {
+        return _store.InTransactionAsync(async () =>
+        {
+            var report = await _store.FindScopedReportAsync(
+                id, managerId);
+
+            if (report is null)
+                return new FaultResult(
+                    404, "Felanmälan finns inte.");
+
+            if (report.ResolvedAtUtc.HasValue)
+                return new FaultResult(204, "Felet är redan åtgärdat.");
+
+            var instrument = await _store.FindScopedInstrumentAsync(
+                report.InstrumentId, managerId);
+
+            if (instrument is null)
+                return new FaultResult(
+                    404, "Instrumentet finns inte.");
+
+            if (instrument.Status == InstrumentStatus.Retired)
+                return new FaultResult(
+                    409, "Instrumentet är taget ur bruk.");
+
+            await _store.ChangeStatusAsync(
+                instrument, InstrumentStatus.Active, managerId);
+
+            return new FaultResult(204, "Felet har åtgärdats.");
+        });
     }
 
     public Task<FaultResult> CreateAsync(
@@ -100,3 +175,4 @@ public class FaultService
         });
     }
 }
+

@@ -33,6 +33,34 @@ public class FaultController : ControllerBase
         return StatusCode(result.StatusCode, result);
     }
 
+    [HttpPatch("/api/instruments/{id:int}/status")]
+    [Authorize(Roles = Roles.LabManager)]
+    public async Task<IActionResult> ChangeStatus(
+        int id, ChangeInstrumentStatusRequest request)
+    {
+        var result = await _service.ChangeStatusAsync(
+            id, UserId, request.Status);
+
+        if (result.StatusCode == 204)
+            return NoContent();
+
+        return StatusCode(result.StatusCode,
+            new { message = result.Message });
+    }
+
+    [HttpPatch("{id:int}/resolve")]
+    [Authorize(Roles = Roles.LabManager)]
+    public async Task<IActionResult> Resolve(int id)
+    {
+        var result = await _service.ResolveAsync(id, UserId);
+
+        if (result.StatusCode == 204)
+            return NoContent();
+
+        return StatusCode(result.StatusCode,
+            new { message = result.Message });
+    }
+
     [HttpGet]
     [Authorize(Roles = Roles.LabManager)]
     public async Task<IActionResult> List()
@@ -40,3 +68,4 @@ public class FaultController : ControllerBase
         return Ok(await _service.ListAsync(UserId));
     }
 }
+
