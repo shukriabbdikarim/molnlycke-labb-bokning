@@ -1,0 +1,141 @@
+﻿import { useEffect, useState } from "react";
+import { api } from "./api";
+
+type Laboratory = {
+    id: number;
+    name: string;
+};
+
+type Instrument = {
+    id: number;
+    name: string;
+    description: string;
+    laboratoryId: number;
+    laboratoryName: string;
+    status: string;
+    requiresApproval: boolean;
+    hasTraining: boolean | null;
+    canBook: boolean;
+};
+
+const statusNames: Record<string, string> = {
+    Active: "I drift",
+    OutOfService: "Ur drift",
+    Retired: "Ur bruk"
+};
+
+export default function InstrumentCatalog({
+    token, role
+}: {
+    token: string;
+    role: string;
+}) {
+    const [labs, setLabs] = useState<Laboratory[]>([]);
+    const [instruments, setInstruments] = useState<Instrument[]>([]);
+    const [labId, setLabId] = useState("");
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+
+    useEffect(() => {
+        const controller = new AbortController();
+        const options = { signal: controller.signal };
+        const filter = labId
+            ? `?laboratoryId=${encodeURIComponent(labId)}` : "";
+
+        Promise.all([
+            api<Laboratory[]>("/api/laboratories", options, token),
+            api<Instrument[]>("/api/instruments" + filter, options, token)
+        ])
+            .then(([laboratories, items]) => {
+                if (controller.signal.aborted) return;
+
+                setLabs(laboratories);
+                setInstruments(items);
+                setError("");
+            })
+            .catch(err => {
+                if (!controller.signal.aborted)
+                    setError(err.message);
+            })
+            .finally(() => {
+                if (!controller.signal.aborted)
+                    setLoading(false);
+            });
+
+        return () => controller.abort();
+    }, [token, labId]);
+
+    return (
+        <section>
+            <div className="filter-bar">
+                <label htmlFor="lab-filter">Laboratorium</label>
+                <select
+                    id="lab-filter"
+                    value={labId}
+                    onChange={event => {
+                        setLoading(true);
+                        setError("");
+                        setLabId(event.target.value);
+                    }}
+                >
+                    <option value="">Alla laboratorier</option>
+                    {labs.map(lab => (
+                        <option key={lab.id} value={lab.id}>
+                            {lab.name}
+                        </option>
+                    ))}
+                </select>
+            </div>
+
+            {loading && <p>Laddar instrument...</p>}
+            {error && <p role="alert" className="error">{error}</p>}
+
+            {!loading && !error && (
+                <div className="instrument-grid">
+                    {instruments.length === 0 && (
+                        <p>Inga instrument hittades.</p>
+                    )}
+
+                    {instruments.map(item => (
+                        <article key={item.id} className="panel instrument">
+                            <div className="instrument-heading">
+                                <h2>{item.name}</h2>
+                                <span className={
+                                    item.status === "Active"
+                                        ? "status good" : "status bad"
+                                }>
+                                    {statusNames[item.status] ?? item.status}
+                                </span>
+                            </div>
+
+                            <p className="muted">{item.laboratoryName}</p>
+                            <p>{item.description}</p>
+
+                            {role === "Researcher" && (
+                                <p className={
+                                    item.hasTraining ? "training-good" : "training-warning"
+                                }>
+                                    {item.hasTraining
+                                        ? "Utbildning registrerad"
+                                        : "Utbildning saknas"}
+                                </p>
+                            )}
+
+                            {item.requiresApproval && (
+                                <p>Godkännande krävs vid bokning.</p>
+                            )}
+
+                            {role === "Researcher" && (
+                                <strong>
+                                    {item.canBook
+                                        ? "Behörig att boka"
+                                        : "Kan inte bokas"}
+                                </strong>
+                            )}
+                        </article>
+                    ))}
+                </div>
+            )}
+        </section>
+    );
+}
