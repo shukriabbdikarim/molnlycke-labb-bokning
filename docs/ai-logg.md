@@ -53,3 +53,13 @@ ChatGPT användes som stöd vid uppdatering av kundfrågor, prioriteringar och t
 Figma AI användes för att uppdatera bokningskalendern, bokningsbehörigheterna och statistikvyn. ChatGPT användes även för att korrigera texten i den ursprungliga handritade skissen genom bildredigering.
 
 Jag har kontrollerat de uppdaterade vyerna i Figma, tagit nya skärmdumpar och uppdaterat dokumentationen, ärendena och prioriteringarna i GitHub.
+
+## Del B - US-1.1 Inloggning (17 december 2026)
+
+Jag använde ChatGPT för stegvis vägledning, kodförslag och felsökning av .NET-installationen, inloggningen, databasen, React och testerna.
+
+Min utgångspunkt var att följa kundkraven och den tekniska planen från Del A.
+
+Jag körde kommandona lokalt, kontrollerade byggresultaten och testade inloggningen för de tre rollerna i både API:et och webbläsaren. Jag kontrollerade också att obehöriga anrop och upprepade inloggningsförsök nekades.
+
+Resultat: 7 godkända enhetstestfall, 7 godkända integrationstestfall och inga lintfel.

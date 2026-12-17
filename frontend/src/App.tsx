@@ -1,0 +1,134 @@
+import { useEffect, useState } from "react";
+import type { FormEvent } from "react";
+import { api } from "./api";
+import "./App.css";
+
+type UserInfo = {
+    id: number;
+    name: string;
+    email: string;
+    role: "Researcher" | "LabManager" | "Admin";
+};
+
+type Session = {
+    token: string;
+    user: UserInfo;
+    expiresAtUtc: string;
+};
+
+const roleNames = {
+    Researcher: "Forskare",
+    LabManager: "Labbchef",
+    Admin: "Administratör"
+};
+
+const pageTitles = {
+    Researcher: "Instrumentöversikt",
+    LabManager: "Labbchefens översikt",
+    Admin: "Administration"
+};
+
+function App() {
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [session, setSession] = useState<Session | null>(null);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState("");
+
+    useEffect(() => {
+        if (!session) return;
+        const remaining = Date.parse(session.expiresAtUtc) - Date.now();
+        const timer = window.setTimeout(
+            () => setSession(null),
+            Math.max(0, remaining)
+        );
+        return () => window.clearTimeout(timer);
+    }, [session]);
+
+    async function login(event: FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+        setError("");
+        setLoading(true);
+
+        try {
+            const result = await api<Session>("/api/auth/login", {
+                method: "POST",
+                body: JSON.stringify({ email, password })
+            });
+
+            setSession(result);
+            setPassword("");
+        } catch (err) {
+            setError(err instanceof Error
+                ? err.message
+                : "Inloggningen misslyckades.");
+        } finally {
+            setLoading(false);
+        }
+    }
+
+    if (session) {
+        return (
+            <div className="portal">
+                <header className="topbar">
+                    <strong>Labbportalen</strong>
+                    <div className="account">
+                        <span>{roleNames[session.user.role]}</span>
+                        <button onClick={() => setSession(null)}>
+                            Logga ut
+                        </button>
+                    </div>
+                </header>
+                <main className="dashboard">
+                    <h1>{pageTitles[session.user.role]}</h1>
+                    <p>Välkommen, {session.user.name}!</p>
+                    <div className="panel">
+                        Inloggad som {roleNames[session.user.role]}.
+                    </div>
+                </main>
+            </div>
+        );
+    }
+
+    return (
+        <main className="login-page">
+            <section className="login-card">
+                <div className="brand">Labbportalen</div>
+                <h1>Logga in</h1>
+                <p className="muted">
+                    Bokning av labbinstrument
+                </p>
+
+                <form onSubmit={login}>
+                    <label htmlFor="email">E-postadress</label>
+                    <input
+                        id="email"
+                        type="email"
+                        autoComplete="username"
+                        value={email}
+                        onChange={e => setEmail(e.target.value)}
+                        required
+                    />
+
+                    <label htmlFor="password">Lösenord</label>
+                    <input
+                        id="password"
+                        type="password"
+                        autoComplete="current-password"
+                        value={password}
+                        onChange={e => setPassword(e.target.value)}
+                        required
+                    />
+
+                    {error && <p className="error" role="alert">{error}</p>}
+
+                    <button type="submit" disabled={loading}>
+                        {loading ? "Loggar in..." : "Logga in"}
+                    </button>
+                </form>
+            </section>
+        </main>
+    );
+}
+
+export default App;

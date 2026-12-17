@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/backend/">
+    <Project Path="backend/Labbportalen.Api/Labbportalen.Api.csproj" />
+    <Project Path="backend/Labbportalen.Application/Labbportalen.Application.csproj" />
+    <Project Path="backend/Labbportalen.Domain/Labbportalen.Domain.csproj" />
+    <Project Path="backend/Labbportalen.Infrastructure/Labbportalen.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Labbportalen.IntegrationTests/Labbportalen.IntegrationTests.csproj" />
+    <Project Path="tests/Labbportalen.UnitTests/Labbportalen.UnitTests.csproj" />
+  </Folder>
+</Solution>
