@@ -95,3 +95,11 @@ AI användes som stöd för kodförslag och testfall.
 Jag verifierade registreringen i webbläsaren och kontrollerade att utbildningsbehörigheten endast gäller det valda instrumentet. Registrerande användare och tidpunkt sparas.
 
 Resultat: 50 godkända automatiska testfall och inga lintfel.
+
+## Del B – US-2.2 Återkalla utbildningsbehörighet
+
+AI användes som stöd för kodförslag, felsökning och testfall.
+
+Jag verifierade återkallning av utbildningsbehörighet och kontrollerade i webbläsaren att forskaren inte längre kunde boka instrumentet. Historik, ansvarig användare och tidpunkt behålls.
+
+Resultat: 54 godkända automatiska testfall och inga lintfel.

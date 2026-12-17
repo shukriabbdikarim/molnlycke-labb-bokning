@@ -15,6 +15,7 @@ type Training = {
     grantedByUserId: number;
     grantedAtUtc: string;
     revokedAtUtc: string | null;
+    revokedByUserId: number | null;
 };
 
 export default function TrainingPanel({
@@ -101,6 +102,32 @@ export default function TrainingPanel({
             setError(err instanceof Error
                 ? err.message
                 : "Registreringen misslyckades.");
+        } finally {
+            setSaving(false);
+        }
+    }
+
+    async function revoke(id: number) {
+        if (!window.confirm("Vill du återkalla utbildningsbehörigheten?"))
+            return;
+
+        setSaving(true);
+        setError("");
+        setSuccess("");
+
+        try {
+            await api<void>(
+                `/api/trainings/${id}/revoke`,
+                { method: "PATCH" },
+                token
+            );
+
+            setSuccess("Utbildningsbehörigheten har återkallats.");
+            setRefresh(value => value + 1);
+        } catch (err) {
+            setError(err instanceof Error
+                ? err.message
+                : "Utbildningen kunde inte återkallas.");
         } finally {
             setSaving(false);
         }
@@ -197,9 +224,38 @@ export default function TrainingPanel({
                                 Registrerad av användare #{training.grantedByUserId}
                             </p>
                         )}
+                        {training.revokedAtUtc && (
+                            <>
+                                <p>
+                                    Återkallad: {new Date(
+                                        training.revokedAtUtc
+                                    ).toLocaleString("sv-SE", {
+                                        timeZone: "Europe/Stockholm"
+                                    })}
+                                </p>
+                                {manager && (
+                                    <p>
+                                        Återkallad av användare #{training.revokedByUserId}
+                                    </p>
+                                )}
+                            </>
+                        )}
+
+                        {manager && !training.revokedAtUtc && (
+                            <button
+                                type="button"
+                                className="reject-button"
+                                disabled={saving}
+                                onClick={() => revoke(training.id)}
+                            >
+                                Återkalla utbildning
+                            </button>
+                        )}
                     </article>
                 ))}
             </div>
         </section>
     );
 }
+
+
