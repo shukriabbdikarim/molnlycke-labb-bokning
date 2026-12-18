@@ -228,3 +228,13 @@ Railway-containern körs med root-behörighet för volymåtkomst, vilket bör f�
 ## Slutreflektion
 
 - [Reflektion över Del B](docs/reflektion.md)
+
+## Verifiering av CI/CD
+
+- GitHub Actions: körning #28, Pull Request #58.
+- Build-and-test: godkänt.
+- Deploy: godkänt.
+- Total körtid: 1 minut och 53 sekunder.
+- Railway: driftsättning via CLI verifierad 2026-12-17.
+- Beständig databaslagring verifierad 2026-12-18 genom att tidigare mikroskopbokning fanns kvar.
+- Automatisk driftsättning hanteras av GitHub Actions.
